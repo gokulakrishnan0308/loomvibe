@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background: #FDFDFD;
+    --foreground: #1c1c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #111111;
+        --foreground: #FDFDFD;
+    }
+}
+
+body {
+    color: var(--foreground);
+    background: var(--background);
+    overflow-x: hidden;
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.clip-text {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
