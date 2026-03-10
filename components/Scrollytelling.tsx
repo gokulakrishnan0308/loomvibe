@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 
 export function Scrollytelling() {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -64,7 +65,9 @@ export function Scrollytelling() {
             <div className="w-full h-full relative flex items-center justify-center">
                 {/* Stage 1: Origin */}
                 <div className="stage-1 absolute flex flex-col items-center justify-center w-full max-w-2xl px-6">
-                    <div className="w-32 h-32 bg-cream rounded-full stage-1-boll opacity-0 mb-8 blur-sm mix-blend-screen" />
+                    <div className="w-32 h-32 bg-cream rounded-full stage-1-boll opacity-0 mb-8 blur-sm mix-blend-screen relative overflow-hidden">
+                        <Image src="https://images.unsplash.com/photo-1596774653245-21d3f9afbfd3?q=80&w=400" alt="Cotton" fill className="object-cover" />
+                    </div>
                     <h2 className="text-4xl md:text-6xl font-serif text-center stage-1-text flex gap-1 flex-wrap justify-center">
                         {"Hand-picked in TN fields".split(" ").map((word, wId) => (
                             <span key={wId} className="flex overflow-hidden">
